@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lihat Chord</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <button id="backButton"></button>
+
+    <h2>Ilustrasi Piano & Penempatan Jari</h2>
+    <h2>Daftar Chord Lengkap</h2>
+    <div id="chord-container" class="container"></div>
+
+    <script src="js/chord.js"></script>
+    <svg class="piano-svg" viewBox="0 0 420 120">
+      <!-- White keys -->
+      <!-- White keys -->
+      <g id="keys-white">
+        <rect x="33" y="20" class="white-key" />
+        <rect x="58" y="20" class="white-key" />
+        <rect x="83" y="20" class="white-key" />
+        <rect x="108" y="20" class="white-key" />
+        <rect x="133" y="20" class="white-key" />
+        <rect x="158" y="20" class="white-key" />
+        <rect x="183" y="20" class="white-key" />
+        <rect x="208" y="20" class="white-key" />
+        <rect x="233" y="20" class="white-key" />
+        <rect x="258" y="20" class="white-key" />
+        <rect x="283" y="20" class="white-key" />
+        <rect x="308" y="20" class="white-key" />
+        <rect x="333" y="20" class="white-key" />
+        <rect x="358" y="20" class="white-key" />
+      </g>
+
+      <!-- Black keys -->
+      <g id="keys-black">
+        <rect x="49" y="20" class="black-key" />
+        <rect x="74" y="20" class="black-key" />
+        <rect x="124" y="20" class="black-key" />
+        <rect x="149" y="20" class="black-key" />
+        <rect x="174" y="20" class="black-key" />
+        <rect x="224" y="20" class="black-key" />
+        <rect x="249" y="20" class="black-key" />
+        <rect x="299" y="20" class="black-key" />
+        <rect x="324" y="20" class="black-key" />
+        <rect x="349" y="20" class="black-key" />
+      </g>
+
+      <!-- Not labels -->
+      <!-- Not labels -->
+      <g id="labels">
+        <text x="40" y="65" class="note-label big">C</text>
+        <text x="65" y="65" class="note-label">D</text>
+        <text x="90" y="65" class="note-label">E</text>
+        <text x="116" y="65" class="note-label">F</text>
+        <text x="140" y="65" class="note-label">G</text>
+        <text x="165" y="65" class="note-label">A</text>
+        <text x="190" y="65" class="note-label">B</text>
+        <text x="215" y="65" class="note-label">C</text>
+        <text x="240" y="65" class="note-label">D</text>
+        <text x="265" y="65" class="note-label">E</text>
+        <text x="291" y="65" class="note-label">F</text>
+        <text x="315" y="65" class="note-label">G</text>
+        <text x="340" y="65" class="note-label">A</text>
+        <text x="365" y="65" class="note-label">B</text>
+      </g>
+
+      <!-- Finger markers -->
+      <g id="fingers">
+        <!-- Lingkaran untuk posisi jari -->
+        <circle class="finger-marker" visibility="hidden"></circle>
+        <circle class="finger-marker" visibility="hidden"></circle>
+        <circle class="finger-marker" visibility="hidden"></circle>
+        <circle class="finger-marker" visibility="hidden"></circle>
+        <circle class="finger-marker" visibility="hidden"></circle>
+
+        <!-- Label angka jari -->
+        <text class="finger-label" visibility="hidden"></text>
+        <text class="finger-label" visibility="hidden"></text>
+        <text class="finger-label" visibility="hidden"></text>
+        <text class="finger-label" visibility="hidden"></text>
+        <text class="finger-label" visibility="hidden"></text>
+      </g>
+    </svg>
+
+    <div class="fingers">
+      <div class="finger"><span>1</span>Ibu Jari</div>
+      <div class="finger"><span>2</span>Telunjuk</div>
+      <div class="finger"><span>3</span>Jari Tengah</div>
+      <div class="finger"><span>4</span>Jari Manis</div>
+      <div class="finger"><span>5</span>Kelingking</div>
+    </div>
+
+    <h1>Kunci C#</h1>
+
+    <h2>Daftar Kunci Piano Lengkap</h2>
+    <table class="chord-table">
+      <tr>
+        <th>Chord</th>
+        <th>Not</th>
+        <th>Jari</th>
+      </tr>
+      <tr data-notes="C#,F,G#" data-fingers="1,2,4">
+        <td>C#</td>
+        <td>C# - F - G#</td>
+        <td>1 - 2 - 4</td>
+      </tr>
+      <tr data-notes="C#,E,G#" data-fingers="1,2,4">
+        <td>C#m</td>
+        <td>C# - E - G#</td>
+        <td>1 - 2 - 4</td>
+      </tr>
+      <tr data-notes="C#,F,G#,B" data-fingers="1,2,3,5">
+        <td>C#7</td>
+        <td>C# - F - G# - B</td>
+        <td>1 - 2 - 3 - 5</td>
+      </tr>
+      <tr data-notes="C#,F,G#,C2" data-fingers="1,2,3,5">
+        <td>C#maj7</td>
+        <td>C# - E - G# - B</td>
+        <td>1 - 2 - 3 - 5</td>
+      </tr>
+      <tr data-notes="C#,E,G#,B" data-fingers="1,2,3,5">
+        <td>C#m7</td>
+        <td>C# - E - G# - B</td>
+        <td>1 - 2 - 3 - 5</td>
+      </tr>
+      <tr data-notes="C#,D#,G#" data-fingers="1,2,5">
+        <td>Csus2</td>
+        <td>C# - D# - G#</td>
+        <td>1 - 2 - 5</td>
+      </tr>
+      <tr data-notes="C#,F#,G#" data-fingers="1,3,4">
+        <td>Csus4</td>
+        <td>C# - F# - G#</td>
+        <td>1 - 3 - 4</td>
+      </tr>
+      <tr data-notes="C#,F,A" data-fingers="1,2,4">
+        <td>Caug</td>
+        <td>C# - F - A</td>
+        <td>1 - 2 - 3</td>
+      </tr>
+      <tr data-notes="C#,E, G" data-fingers="1,2,4">
+        <td>Cdim</td>
+        <td>C# - E - G</td>
+        <td>1 - 2 - 4</td>
+      </tr>
+    </table>
+
+    <script src="js/chord.js"></script>
+    <script src="js/back.js"></script>
+  </body>
+</html>

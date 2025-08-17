@@ -1,0 +1,6 @@
+[
+  { "name": "Home", "url": "index.html" },
+  { "name": "Chord List", "url": "chord-list.html" },
+  { "name": "Donate", "url": "donate.html" },
+  { "name": "Contact", "url": "contact.html" }
+]

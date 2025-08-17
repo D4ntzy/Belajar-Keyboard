@@ -1,0 +1,699 @@
+/* ======= GLOBAL ======= */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: clamp(10px, 2vw, 20px);
+  color: #222;
+
+  /* Background gradient premium */
+  background: linear-gradient(135deg, #f5f7fa, #e4ebff, #edf2ff);
+  background-size: 300% 300%;
+  animation: bgFlow 15s ease infinite;
+}
+
+@keyframes bgFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ======= MENU ICON ======= */
+.menu-icon {
+  position: absolute; /* dari fixed → absolute */
+  top: 45px;
+  margin-top: 10px; /* untuk menghindari overlap dengan header */
+  left: 45px;
+  width: 35px;
+  height: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  z-index: 1001; /* tetap di atas menu panel */
+}
+
+.menu-icon div {
+  height: 5px;
+  background: #2b3a67;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.menu-icon.active div {
+  background: #fdd835;
+}
+
+/* Animasi berubah jadi X */
+.menu-icon.active div:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+.menu-icon.active div:nth-child(2) {
+  opacity: 0;
+}
+.menu-icon.active div:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ======= MENU PANEL ======= */
+.menu-panel {
+  position: fixed;
+  top: 0px;
+  left: -200%;
+  width: clamp(200px, 40%, 300px);
+  height: 100vh;
+  background: #fff;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  padding: 100px 20px 20px; /* dinaikkan dari 70px → 100px */
+  transition: left 0.3s ease;
+  z-index: 1000;
+  overflow-y: auto; /* biar bisa scroll kalau menu panjang */
+}
+
+.menu-panel.show {
+  left: 0;
+}
+
+.menu-panel ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-panel ul li {
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.menu-panel ul li a {
+  color: #2b3a67;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.menu-panel ul li a:hover {
+  color: #1f2a4d;
+}
+/* ======= TYPOGRAPHY ======= */
+h1 {
+  text-align: center;
+  color: #1f2a4d;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 4px;
+  background: linear-gradient(90deg, #4c6ef5, #fdd835);
+  margin: 0.6rem auto 0;
+  border-radius: 2px;
+}
+
+h2 {
+  text-align: center;
+  color: #2b3a67;
+  font-weight: 600;
+  margin: 0.5rem 0;
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+}
+
+p {
+  text-align: center;
+  color: #444;
+  font-size: 16px;
+  margin: 1rem auto;
+  line-height: 1.6;
+  max-width: 650px;
+}
+
+/* ======= CONTAINER PREMIUM ======= */
+.container {
+  width: 100%; /* otomatis penuh sesuai ukuran window */
+  max-width: 2400px; /* opsional: batasi kalau layar super besar */
+  margin: 20px auto; /* tetap center */
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 16px;
+  padding: clamp(18px, 2.5vw, 30px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  animation: fadeIn 0.7s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.container:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.18);
+}
+
+/* ======= CHORDS LIST ======= */
+.chord-list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(120px, 1fr)
+  ); /* otomatis menyesuaikan */
+  gap: 12px; /* jarak antar tombol */
+  justify-content: center; /* biar rata penuh */
+}
+
+/* ======= CHORD BUTTONS ======= */
+.chord-link {
+  display: inline-flex; /* tetap inline-flex */
+  justify-content: center; /* isi teks rata tengah */
+  align-items: center; /* isi teks vertikal tengah */
+  padding: clamp(10px, 1.5vw, 14px) clamp(16px, 2vw, 22px);
+  background: #2b3a67;
+  color: #fff;
+  margin: 4px 15px;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  font-size: clamp(13px, 1.2vw, 16px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: fadeUp 0.4s ease forwards;
+}
+
+.chord-link span {
+  font-weight: bold;
+  color: #fdd835;
+}
+
+.chord-link:hover {
+  background: #1f2a4d;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+@media (min-width: 768px) {
+  .chord-link {
+    flex: 1 1 calc(25% - 12px); /* 4 kolom di tablet/laptop */
+  }
+}
+
+/* Base style tombol */
+.prev-btn {
+  position: relative;
+  margin-right: 10px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2b3a67, #4c6ef5);
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.next-btn {
+  position: relative;
+  margin-left: 10px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2b3a67, #4c6ef5);
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Hover efek tombol */
+.prev-btn:hover,
+.next-btn:hover {
+  background: linear-gradient(135deg, #4c6ef5, #fdd835);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(76, 110, 245, 0.4);
+}
+
+/* Ikon panah kiri (chevron style) */
+.prev-btn::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-left: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: rotate(45deg) skew(-10deg, -10deg); /* lebih tajam */
+  margin-right: 10px;
+  transition: transform 0.3s ease;
+}
+
+/* Ikon panah kanan (chevron style) */
+.next-btn::after {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-right: 3px solid currentColor;
+  border-top: 3px solid currentColor;
+  transform: rotate(45deg) skew(-10deg, -10deg); /* lebih tajam */
+  margin-left: 10px;
+  transition: transform 0.3s ease;
+}
+
+/* Hover animasi ikon */
+.prev-btn:hover::before {
+  transform: rotate(45deg) translateX(-6px) skew(-10deg, -10deg);
+}
+
+.next-btn:hover::after {
+  transform: rotate(45deg) translateX(6px) skew(-10deg, -10deg);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .nav-buttons {
+    flex-direction: column;
+    gap: 15px;
+    max-width: 100%;
+  }
+
+  .prev-btn,
+  .next-btn {
+    width: 100%;
+    text-align: center;
+    font-size: 15px;
+  }
+}
+
+/* ======= PIANO IMAGE ======= */
+.piano-svg {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.white-key {
+  width: 25px;
+  height: 50px;
+  fill: #fff;
+  stroke: #2b3a67;
+  stroke-width: 1.5;
+}
+
+.black-key {
+  width: 18px;
+  height: 30px;
+  fill: #1f2a4d;
+  rx: 3;
+}
+
+.note-label {
+  font-size: 15px;
+  fill: #2b3a67;
+  font-weight: bold;
+}
+
+.finger-marker {
+  r: 8;
+  fill: #fdd835;
+  stroke: #2b3a67;
+  stroke-width: 1;
+}
+
+.finger-label {
+  font-size: 10px;
+  fill: #222;
+  text-anchor: middle;
+}
+.fingers {
+  display: flex; /* flex container */
+  justify-content: center; /* selalu di tengah horizontal */
+  align-items: center; /* rata tengah vertikal kalau butuh */
+  flex-wrap: wrap; /* biar responsif di layar kecil */
+  text-align: center; /* isi teks di dalam tetap rata tengah */
+  gap: 12px; /* jarak antar item */
+  margin: 3rem 0;
+  width: 100%; /* penuh sesuai layar */
+}
+
+.finger span {
+  background: #ffe066;
+  border: 2px solid #4c6ef5;
+  border-radius: 50%;
+  padding: 4px 6px;
+  margin-right: 4px;
+  margin-left: 4px;
+  font-weight: bold;
+  font-size: clamp(10px, 1.2vw, 14px);
+}
+
+/* ======= TABLE ======= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.2rem;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+th {
+  background: #2b3a67;
+  color: white;
+  font-weight: 600;
+}
+
+tr:hover {
+  background: #f1f5ff;
+  cursor: pointer;
+}
+
+/* ======= BACK BUTTON ======= */
+.back-button {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: #fff;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: #0056b3;
+}
+
+/* Animasi ripple */
+.back-button::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  background: rgba(255, 255, 255, 0.25);
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: transform 0.55s ease, opacity 0.7s ease;
+}
+
+.back-button:active::after {
+  transform: translate(-50%, -50%) scale(1.7);
+  opacity: 0;
+}
+
+/* ======= Donation ======= */
+.donation-buttons {
+  text-align: center;
+  margin: 2rem 3rem;
+}
+
+.donation-buttons a {
+  display: inline-block;
+  padding: 12px 18px;
+  background: #2b3a67;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+
+  /* kasih jarak antar tombol */
+  margin: 0.1rem;
+}
+
+.donation-buttons a:hover {
+  background: #4c6ef5;
+}
+
+/* ======= ANIMATIONS ======= */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ======= RESPONSIVE DESIGN ======= */
+/* === CARD CONTAINER (Tetap ada di semua ukuran layar) === */
+.card-container {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  width: 90%;
+  max-width: 1000px;
+  margin: auto;
+  box-sizing: border-box;
+}
+
+/* HP / Smartphone - Portrait */
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  .menu-icon {
+    top: 15px;
+    left: 15px;
+    width: 30px;
+    height: 24px;
+  }
+
+  .menu-panel {
+    width: 200px;
+    padding: 60px 15px 15px;
+  }
+
+  .container {
+    padding: 15px;
+  }
+
+  .card-container {
+    width: 98%;
+    padding: 15px;
+  }
+
+  .chord-link,
+  .back-btn {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  table th,
+  table td {
+    padding: 6px;
+    font-size: 14px;
+  }
+}
+
+/* HP / Smartphone - Landscape */
+@media (min-width: 481px) and (max-width: 767px) {
+  .menu-panel {
+    width: 220px;
+  }
+
+  .container {
+    padding: 18px;
+  }
+
+  .card-container {
+    width: 95%;
+    padding: 18px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .menu-panel {
+    width: 240px;
+  }
+
+  .card-container {
+    width: 92%;
+    padding: 20px;
+  }
+}
+
+/* PC / Laptop */
+@media (min-width: 1025px) {
+  .container {
+    max-width: 900px;
+  }
+
+  .card-container {
+    width: 90%;
+    max-width: 1000px;
+    padding: 22px;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== ABOUT SECTION ===== */
+.about-section {
+  margin: 4rem auto;
+  padding: 2.5rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f9fbff, #eef2ff);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.8s ease;
+}
+
+.about-section h2 {
+  text-align: center;
+  color: #1f2a4d;
+  margin-bottom: 2rem;
+  font-weight: 800;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.about-section h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #4c6ef5, #fdd835);
+  margin: 0.8rem auto 0;
+  border-radius: 4px;
+}
+
+/* Container */
+.about-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Card */
+.about-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  text-decoration: none;
+  padding: 2rem 2.5rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  max-width: 700px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glow gradient hover effect */
+.about-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 180deg, #4c6ef5, #fdd835, #4c6ef5);
+  animation: rotate 6s linear infinite;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.about-card:hover::before {
+  opacity: 0.25;
+}
+
+.about-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Icon */
+.about-icon {
+  font-size: 3rem;
+  background: linear-gradient(135deg, #4c6ef5, #fdd835);
+  background-clip: text; /* versi standar */
+  -webkit-background-clip: text; /* untuk Safari/Chrome lama */
+  -webkit-text-fill-color: transparent;
+  color: transparent; /* fallback */
+  z-index: 2;
+}
+
+/* Text */
+.about-text h3 {
+  margin: 0;
+  color: #2b3a67;
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: justify;
+}
+
+.about-text p {
+  margin-top: 0.6rem;
+  color: #444;
+  line-height: 1.7;
+  font-size: 1rem;
+  max-width: 500px;
+  text-align: justify;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+}
+
+/* Animations */
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

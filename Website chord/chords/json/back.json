@@ -1,0 +1,10 @@
+{
+  "url": "index.html",
+  "label": "",
+  "style": {
+    "backgroundColor": "#333",
+    "iconColor": "#fff",
+    "size": "40px",
+    "borderRadius": "50%"
+  }
+}
